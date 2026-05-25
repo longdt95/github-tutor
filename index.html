@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Git Tutor — Học Git tiếng Việt một cách trực quan. Dành cho người mới biết sơ vài lệnh.">
+  <meta name="theme-color" content="#0d1117">
+  <title>Git Tutor — Học Git tiếng Việt</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23f78166%22/><text x=%2216%22 y=%2222%22 font-family=%22monospace%22 font-size=%2218%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%230d1117%22>G</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- Topbar (chỉ hiện trên mobile) -->
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="logo-mark">G</div>
+      git_tutor
+    </div>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Mở menu">☰</button>
+  </div>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-mark">G</div>
+          <div>
+            git_tutor
+            <div class="logo-sub">v1.0 · vi-VN</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <div class="search-input-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" class="search-input" id="search" placeholder="Tìm trong toàn bộ tài liệu...">
+          <kbd class="search-kbd">Ctrl K</kbd>
+          <button class="search-clear" id="search-clear" title="Xóa">✕</button>
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+
+      <nav class="sidebar-nav" id="nav">
+        <div class="nav-section">
+          <div class="nav-label">Bắt đầu</div>
+          <div class="nav-item active" data-page="intro">
+            <span class="nav-num">01</span>
+            <span>Git là gì</span>
+          </div>
+          <div class="nav-item" data-page="flow">
+            <span class="nav-num">02</span>
+            <span>Luồng 4 khu vực</span>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label">Lệnh</div>
+          <div class="nav-item" data-page="commands">
+            <span class="nav-num">03</span>
+            <span>10 lệnh cơ bản</span>
+          </div>
+          <div class="nav-item" data-page="branch">
+            <span class="nav-num">04</span>
+            <span>Nhánh & merge</span>
+          </div>
+          <div class="nav-item" data-page="rebase">
+            <span class="nav-num">05</span>
+            <span>Merge vs Rebase</span>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label">Thực hành</div>
+          <div class="nav-item" data-page="workflow">
+            <span class="nav-num">06</span>
+            <span>Quy trình team</span>
+          </div>
+          <div class="nav-item" data-page="sandbox">
+            <span class="nav-num">07</span>
+            <span>Sandbox luyện tập</span>
+          </div>
+          <div class="nav-item" data-page="exercises">
+            <span class="nav-num">08</span>
+            <span>Bài tập</span>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label">Tra cứu</div>
+          <div class="nav-item" data-page="fix">
+            <span class="nav-num">09</span>
+            <span>Sửa lỗi thường gặp</span>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        made with ♥ for learning
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <div class="main-inner">
+
+        <!-- ========== PAGE: INTRO ========== -->
+        <section class="page active" id="page-intro">
+          <div class="eyebrow">CHƯƠNG 01 · GIỚI THIỆU</div>
+          <h1>Git là gì và tại sao cần dùng</h1>
+          <p class="lead">Git là hệ thống quản lý phiên bản. Nó ghi lại mọi thay đổi trong code, cho phép quay về bất kỳ thời điểm nào, và giúp nhiều người làm việc cùng một dự án mà không đè lên nhau.</p>
+
+          <h2><span class="h2-num">1.1</span> Tưởng tượng đơn giản</h2>
+          <p>Git giống như chức năng "Lịch sử phiên bản" của Google Docs, nhưng mạnh hơn rất nhiều. Mỗi lần bạn lưu (gọi là <code>commit</code>), Git chụp lại toàn bộ dự án tại thời điểm đó.</p>
+
+          <div class="callout callout-info">
+            <div class="callout-title">Quan trọng</div>
+            <p>Git lưu <strong>snapshot</strong> (ảnh chụp toàn bộ trạng thái), chứ không phải chỉ lưu thay đổi từng dòng. Đây là điểm khác biệt với SVN, Dropbox và các công cụ khác.</p>
+          </div>
+
+          <h2><span class="h2-num">1.2</span> Vì sao cần?</h2>
+          <ul>
+            <li><strong>Quay ngược thời gian.</strong> Code bị hỏng? Quay về phiên bản tốt nhất gần đây nhất.</li>
+            <li><strong>Làm việc song song.</strong> Bạn và đồng nghiệp sửa cùng một dự án mà không đè code lên nhau.</li>
+            <li><strong>Thử nghiệm an toàn.</strong> Tạo nhánh riêng để thử ý tưởng. Hỏng thì bỏ, được thì giữ.</li>
+            <li><strong>Lịch sử rõ ràng.</strong> Ai sửa gì, lúc nào, vì sao — đều có ghi lại.</li>
+          </ul>
+
+          <h2><span class="h2-num">1.3</span> Git vs GitHub</h2>
+          <p>Hai khái niệm này hay bị nhầm:</p>
+          <ul>
+            <li><strong>Git</strong> = phần mềm chạy trên máy của bạn. Là <em>công cụ</em>.</li>
+            <li><strong>GitHub</strong> = website lưu các dự án Git online. Là <em>nơi lưu trữ</em>. Có thể thay bằng GitLab, Bitbucket, Azure DevOps...</li>
+          </ul>
+          <p>Có thể dùng Git mà không cần GitHub. Nhưng để làm việc với team, hầu hết dùng GitHub hoặc GitLab.</p>
+        </section>
+
+        <!-- ========== PAGE: FLOW ========== -->
+        <section class="page" id="page-flow">
+          <div class="eyebrow">CHƯƠNG 02 · KHÁI NIỆM CỐT LÕI</div>
+          <h1>Luồng 4 khu vực của Git</h1>
+          <p class="lead">Code trong Git di chuyển qua 4 khu vực. Hiểu được sơ đồ này là hiểu 80% Git. Hãy nhớ kỹ.</p>
+
+          <div class="flow-diagram">
+            <div class="flow-row">
+              <div class="flow-node">
+                <div class="flow-node-title">Working dir</div>
+                <div class="flow-node-desc">File bạn đang sửa</div>
+              </div>
+              <div class="flow-arrow">
+                <div class="flow-arrow-cmd">git add</div>
+                <div class="flow-arrow-line"></div>
+              </div>
+              <div class="flow-node">
+                <div class="flow-node-title">Staging</div>
+                <div class="flow-node-desc">Chờ commit</div>
+              </div>
+              <div class="flow-arrow">
+                <div class="flow-arrow-cmd">git commit</div>
+                <div class="flow-arrow-line"></div>
+              </div>
+              <div class="flow-node">
+                <div class="flow-node-title">Local repo</div>
+                <div class="flow-node-desc">Lưu trong .git</div>
+              </div>
+              <div class="flow-arrow">
+                <div class="flow-arrow-cmd">git push</div>
+                <div class="flow-arrow-line"></div>
+              </div>
+              <div class="flow-node">
+                <div class="flow-node-title">Remote</div>
+                <div class="flow-node-desc">GitHub / GitLab</div>
+              </div>
+            </div>
+            <div class="flow-reverse">
+              Chiều ngược: lấy code mới từ remote về bằng <code>git pull</code>
+            </div>
+          </div>
+
+          <h2><span class="h2-num">2.1</span> Working Directory</h2>
+          <p>Là thư mục chứa file dự án bạn đang nhìn thấy. Khi bạn sửa file trong VS Code, bạn đang sửa ở đây. Git biết file đã thay đổi nhưng <strong>chưa</strong> quan tâm.</p>
+
+          <h2><span class="h2-num">2.2</span> Staging area</h2>
+          <p>Là "phòng chờ" trước khi commit. Bạn chọn file nào muốn đưa vào commit tiếp theo bằng <code>git add</code>. Đây là điểm khác biệt lớn của Git so với các công cụ khác.</p>
+          <div class="callout callout-tip">
+            <div class="callout-title">Vì sao có staging?</div>
+            <p>Tưởng tượng bạn sửa 5 file nhưng chỉ muốn commit 2 file vào commit này (vì 2 file đó liên quan đến 1 tính năng), 3 file còn lại commit sau. Staging cho phép bạn chọn lọc.</p>
+          </div>
+
+          <h2><span class="h2-num">2.3</span> Local repository</h2>
+          <p>Là thư mục <code>.git</code> ẩn trong dự án. Chứa toàn bộ lịch sử commit. Mỗi lần <code>git commit</code>, một snapshot mới được tạo ở đây.</p>
+
+          <h2><span class="h2-num">2.4</span> Remote repository</h2>
+          <p>Là bản sao của repo trên server (GitHub). <code>git push</code> đẩy commit local lên đó. <code>git pull</code> lấy commit của người khác về.</p>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">Nhớ kỹ</div>
+            <p>Trước khi <code>push</code>, code phải đi qua <strong>add → commit</strong>. Không thể nhảy thẳng từ Working dir lên Remote.</p>
+          </div>
+        </section>
+
+        <!-- ========== PAGE: COMMANDS ========== -->
+        <section class="page" id="page-commands">
+          <div class="eyebrow">CHƯƠNG 03 · LỆNH</div>
+          <h1>10 lệnh cơ bản</h1>
+          <p class="lead">Đây là những lệnh dùng hàng ngày. Nhấn vào từng lệnh để xem giải thích và ví dụ chi tiết.</p>
+
+          <div class="cmd-grid" id="cmd-grid"></div>
+        </section>
+
+        <!-- ========== PAGE: BRANCH ========== -->
+        <section class="page" id="page-branch">
+          <div class="eyebrow">CHƯƠNG 04 · NHÁNH</div>
+          <h1>Nhánh và merge</h1>
+          <p class="lead">Nhánh (branch) cho phép làm việc song song trên nhiều tính năng mà không ảnh hưởng nhau. Là tính năng quan trọng nhất của Git.</p>
+
+          <svg class="branch-svg" viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg">
+            <!-- main line -->
+            <line x1="60" y1="100" x2="720" y2="100" stroke="#444c56" stroke-width="2"/>
+            <text x="20" y="105" fill="#8b949e" font-family="JetBrains Mono" font-size="12">main</text>
+
+            <!-- feature curve -->
+            <path d="M 200 100 Q 220 100 240 160 L 480 160 Q 500 160 520 100" fill="none" stroke="#f78166" stroke-width="2"/>
+            <text x="360" y="195" fill="#f78166" font-family="JetBrains Mono" font-size="12" text-anchor="middle">feature/login</text>
+
+            <!-- main commits -->
+            <circle cx="100" cy="100" r="7" fill="#444c56"/>
+            <circle cx="200" cy="100" r="7" fill="#444c56"/>
+            <circle cx="520" cy="100" r="9" fill="#3fb950" stroke="#0d1117" stroke-width="2"/>
+            <circle cx="660" cy="100" r="7" fill="#444c56"/>
+
+            <!-- feature commits -->
+            <circle cx="290" cy="160" r="6" fill="#f78166"/>
+            <circle cx="380" cy="160" r="6" fill="#f78166"/>
+            <circle cx="470" cy="160" r="6" fill="#f78166"/>
+
+            <!-- labels -->
+            <text x="100" y="80" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">c1</text>
+            <text x="200" y="80" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">c2</text>
+            <text x="520" y="78" fill="#3fb950" font-family="JetBrains Mono" font-size="10" text-anchor="middle">merge</text>
+            <text x="660" y="80" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">c5</text>
+            <text x="290" y="225" fill="#6e7681" font-family="Inter Tight" font-size="11" text-anchor="middle">tách nhánh</text>
+            <text x="380" y="225" fill="#6e7681" font-family="Inter Tight" font-size="11" text-anchor="middle">làm việc</text>
+            <text x="470" y="225" fill="#6e7681" font-family="Inter Tight" font-size="11" text-anchor="middle">hoàn thành</text>
+          </svg>
+
+          <h2><span class="h2-num">4.1</span> Vì sao cần nhánh?</h2>
+          <p>Nhánh <code>main</code> luôn phải là code chạy được. Khi bạn làm tính năng mới, tạo nhánh riêng để code. Nếu hỏng cũng không ảnh hưởng <code>main</code>. Xong xuôi, gọn gàng rồi mới merge vào.</p>
+
+          <h2><span class="h2-num">4.2</span> Quy tắc đặt tên</h2>
+          <ul>
+            <li><code>feature/ten-tinh-nang</code> — cho tính năng mới</li>
+            <li><code>bugfix/ten-loi</code> — cho sửa lỗi thường</li>
+            <li><code>hotfix/ten-loi</code> — cho lỗi nghiêm trọng cần fix gấp ở production</li>
+            <li><code>refactor/ten-phan</code> — cho tái cấu trúc code</li>
+          </ul>
+
+          <h2><span class="h2-num">4.3</span> Quy trình đầy đủ</h2>
+          <div class="code-block">
+<button class="copy-btn">Sao chép</button><span class="cb-comment"># 1. Đảm bảo main mới nhất</span>
+<span class="cb-cmd">git</span> checkout main
+<span class="cb-cmd">git</span> pull
+
+<span class="cb-comment"># 2. Tạo nhánh mới và chuyển sang luôn</span>
+<span class="cb-cmd">git</span> checkout <span class="cb-flag">-b</span> feature/login
+
+<span class="cb-comment"># 3. Làm việc, commit nhiều lần</span>
+<span class="cb-cmd">git</span> add .
+<span class="cb-cmd">git</span> commit <span class="cb-flag">-m</span> <span class="cb-str">"thêm form đăng nhập"</span>
+
+<span class="cb-comment"># 4. Đẩy nhánh lên remote (lần đầu cần -u)</span>
+<span class="cb-cmd">git</span> push <span class="cb-flag">-u</span> origin feature/login
+
+<span class="cb-comment"># 5. Sau khi review, merge về main</span>
+<span class="cb-cmd">git</span> checkout main
+<span class="cb-cmd">git</span> merge feature/login
+<span class="cb-cmd">git</span> push
+
+<span class="cb-comment"># 6. Xóa nhánh đã merge</span>
+<span class="cb-cmd">git</span> branch <span class="cb-flag">-d</span> feature/login</div>
+
+          <h2><span class="h2-num">4.4</span> Bước tiếp theo</h2>
+          <p>Khi merge hai nhánh, Git có 2 cách làm: <strong>merge</strong> hoặc <strong>rebase</strong>. Đây là phần dễ nhầm lẫn nhất với người mới. Xem chi tiết ở <a href="#" data-goto="rebase">Chương 05 — Merge vs Rebase</a>.</p>
+        </section>
+
+        <!-- ========== PAGE: REBASE ========== -->
+        <section class="page" id="page-rebase">
+          <div class="eyebrow">CHƯƠNG 05 · KỸ THUẬT NÂNG CAO</div>
+          <h1>Merge vs Rebase</h1>
+          <p class="lead">Hai cách để gộp nhánh, cho kết quả giống nhau về <em>code</em> nhưng khác nhau về <em>lịch sử</em>. Hiểu được khác biệt sẽ tránh được rất nhiều rắc rối.</p>
+
+          <h2><span class="h2-num">5.1</span> Tình huống gốc</h2>
+          <p>Giả sử bạn tách nhánh <code>feature</code> từ <code>main</code>, làm vài commit. Trong lúc đó, đồng nghiệp cũng push commit mới vào <code>main</code>. Bây giờ hai nhánh đã "tách xa nhau":</p>
+
+          <svg class="branch-svg" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
+            <!-- main line -->
+            <line x1="60" y1="80" x2="700" y2="80" stroke="#444c56" stroke-width="2"/>
+            <text x="20" y="85" fill="#8b949e" font-family="JetBrains Mono" font-size="12">main</text>
+            <circle cx="100" cy="80" r="7" fill="#444c56"/>
+            <circle cx="220" cy="80" r="7" fill="#444c56"/>
+            <circle cx="450" cy="80" r="7" fill="#444c56"/>
+            <circle cx="580" cy="80" r="7" fill="#444c56"/>
+            <text x="100" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">A</text>
+            <text x="220" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">B</text>
+            <text x="450" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">M1</text>
+            <text x="580" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">M2</text>
+
+            <!-- feature branch curve -->
+            <path d="M 220 80 Q 240 80 260 140 L 530 140" fill="none" stroke="#f78166" stroke-width="2"/>
+            <text x="700" y="145" fill="#f78166" font-family="JetBrains Mono" font-size="12">feature</text>
+            <circle cx="320" cy="140" r="6" fill="#f78166"/>
+            <circle cx="420" cy="140" r="6" fill="#f78166"/>
+            <circle cx="520" cy="140" r="6" fill="#f78166"/>
+            <text x="320" y="170" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">F1</text>
+            <text x="420" y="170" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">F2</text>
+            <text x="520" y="170" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">F3</text>
+
+            <text x="380" y="205" fill="#8b949e" font-family="Inter Tight" font-size="12" text-anchor="middle">main đi tiếp M1, M2 — feature đi tiếp F1, F2, F3 — câu hỏi: làm sao gộp?</text>
+          </svg>
+
+          <h2><span class="h2-num">5.2</span> Cách 1 — Merge</h2>
+          <p>Git tạo thêm một commit "merge" để gộp hai nhánh lại. Lịch sử có dạng <strong>cây</strong>.</p>
+
+          <svg class="branch-svg" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
+            <line x1="60" y1="80" x2="700" y2="80" stroke="#444c56" stroke-width="2"/>
+            <text x="20" y="85" fill="#8b949e" font-family="JetBrains Mono" font-size="12">main</text>
+            <circle cx="100" cy="80" r="7" fill="#444c56"/>
+            <circle cx="180" cy="80" r="7" fill="#444c56"/>
+            <circle cx="320" cy="80" r="7" fill="#444c56"/>
+            <circle cx="440" cy="80" r="7" fill="#444c56"/>
+            <!-- merge commit -->
+            <circle cx="620" cy="80" r="9" fill="#3fb950" stroke="#0d1117" stroke-width="2"/>
+            <text x="100" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">A</text>
+            <text x="180" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">B</text>
+            <text x="320" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">M1</text>
+            <text x="440" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">M2</text>
+            <text x="620" y="60" fill="#3fb950" font-family="JetBrains Mono" font-size="10" text-anchor="middle">MERGE</text>
+
+            <!-- feature -->
+            <path d="M 180 80 Q 200 80 220 140 L 540 140 Q 580 140 620 80" fill="none" stroke="#f78166" stroke-width="2"/>
+            <circle cx="280" cy="140" r="6" fill="#f78166"/>
+            <circle cx="380" cy="140" r="6" fill="#f78166"/>
+            <circle cx="500" cy="140" r="6" fill="#f78166"/>
+            <text x="280" y="170" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">F1</text>
+            <text x="380" y="170" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">F2</text>
+            <text x="500" y="170" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">F3</text>
+
+            <text x="380" y="205" fill="#3fb950" font-family="Inter Tight" font-size="12" text-anchor="middle">Commit MERGE giữ lại lịch sử của cả 2 nhánh — thấy rõ "feature từng tồn tại độc lập"</text>
+          </svg>
+
+          <div class="code-block">
+<button class="copy-btn">Sao chép</button><span class="cb-comment"># Đang ở nhánh main, muốn gộp feature vào</span>
+<span class="cb-cmd">git</span> checkout main
+<span class="cb-cmd">git</span> pull
+<span class="cb-cmd">git</span> merge feature
+
+<span class="cb-comment"># Hoặc cách thường gặp hơn: merge ngược lại</span>
+<span class="cb-comment"># Lấy main mới về feature trước, để giải quyết conflict trên feature</span>
+<span class="cb-cmd">git</span> checkout feature
+<span class="cb-cmd">git</span> merge main</div>
+
+          <h3>Ưu điểm</h3>
+          <ul>
+            <li>An toàn, không "viết lại" lịch sử đã có.</li>
+            <li>Lịch sử phản ánh đúng <strong>thực tế đã xảy ra</strong> — ai làm gì, lúc nào.</li>
+            <li>Dễ rollback: nếu merge sai, chỉ cần revert một commit merge là xong.</li>
+          </ul>
+          <h3>Nhược điểm</h3>
+          <ul>
+            <li>Lịch sử lằng nhằng nếu team đông — nhiều commit "Merge branch X" rác.</li>
+            <li>Khó đọc <code>git log</code> trên dự án lớn.</li>
+          </ul>
+
+          <h2><span class="h2-num">5.3</span> Cách 2 — Rebase</h2>
+          <p>Git "nhấc" các commit của feature ra, đặt lại lên đỉnh main. Như thể feature được tách ra <em>sau khi</em> main có M1, M2. Lịch sử có dạng <strong>đường thẳng</strong>.</p>
+
+          <svg class="branch-svg" viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg">
+            <line x1="60" y1="80" x2="700" y2="80" stroke="#444c56" stroke-width="2"/>
+            <text x="20" y="85" fill="#8b949e" font-family="JetBrains Mono" font-size="12">main</text>
+            <circle cx="100" cy="80" r="7" fill="#444c56"/>
+            <circle cx="180" cy="80" r="7" fill="#444c56"/>
+            <circle cx="280" cy="80" r="7" fill="#444c56"/>
+            <circle cx="380" cy="80" r="7" fill="#444c56"/>
+            <!-- new feature commits replayed -->
+            <circle cx="480" cy="80" r="7" fill="#f78166"/>
+            <circle cx="560" cy="80" r="7" fill="#f78166"/>
+            <circle cx="640" cy="80" r="7" fill="#f78166"/>
+            <text x="100" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">A</text>
+            <text x="180" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">B</text>
+            <text x="280" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">M1</text>
+            <text x="380" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">M2</text>
+            <text x="480" y="60" fill="#f78166" font-family="JetBrains Mono" font-size="10" text-anchor="middle">F1'</text>
+            <text x="560" y="60" fill="#f78166" font-family="JetBrains Mono" font-size="10" text-anchor="middle">F2'</text>
+            <text x="640" y="60" fill="#f78166" font-family="JetBrains Mono" font-size="10" text-anchor="middle">F3'</text>
+
+            <text x="380" y="130" fill="#f78166" font-family="Inter Tight" font-size="12" text-anchor="middle">Lịch sử thẳng tắp. Nhưng F1, F2, F3 đã bị "thay thế" bằng F1', F2', F3' — hash khác!</text>
+            <text x="380" y="155" fill="#8b949e" font-family="Inter Tight" font-size="11" text-anchor="middle">Đây là lý do rebase nguy hiểm với nhánh đã share</text>
+          </svg>
+
+          <div class="code-block">
+<button class="copy-btn">Sao chép</button><span class="cb-comment"># Đang ở nhánh feature, muốn cập nhật code mới nhất từ main</span>
+<span class="cb-cmd">git</span> checkout feature
+<span class="cb-cmd">git</span> fetch origin
+<span class="cb-cmd">git</span> rebase origin/main
+
+<span class="cb-comment"># Nếu có conflict, sửa file rồi:</span>
+<span class="cb-cmd">git</span> add .
+<span class="cb-cmd">git</span> rebase <span class="cb-flag">--continue</span>
+
+<span class="cb-comment"># Nếu muốn hủy giữa chừng:</span>
+<span class="cb-cmd">git</span> rebase <span class="cb-flag">--abort</span></div>
+
+          <h3>Ưu điểm</h3>
+          <ul>
+            <li>Lịch sử <code>git log</code> sạch, đường thẳng, dễ đọc.</li>
+            <li>Không có commit "Merge branch X" rác.</li>
+            <li>Dễ hình dung thứ tự thay đổi.</li>
+          </ul>
+          <h3>Nhược điểm</h3>
+          <ul>
+            <li><strong>Viết lại lịch sử</strong> — F1, F2, F3 cũ bị thay bằng F1', F2', F3' (hash khác).</li>
+            <li>Phải giải conflict <em>từng commit một</em>, không phải 1 lần như merge.</li>
+            <li>Mất thông tin "feature từng là nhánh riêng".</li>
+            <li><strong>Rất nguy hiểm</strong> nếu rebase nhánh đã share với người khác.</li>
+          </ul>
+
+          <h2><span class="h2-num">5.4</span> Quy tắc vàng</h2>
+
+          <div class="callout callout-danger">
+            <div class="callout-title">Không bao giờ rebase nhánh public</div>
+            <p>Nếu nhánh của bạn đã <code>git push</code> và <strong>có người khác cũng đang dùng</strong>, không bao giờ rebase. Vì rebase đổi hash commit — đồng nghiệp sẽ thấy lịch sử "biến mất" và pull về sẽ rối loạn. Quy tắc: <strong>chỉ rebase nhánh cá nhân chưa share, hoặc đã chắc chắn không ai dùng</strong>.</p>
+          </div>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">Quy tắc đơn giản cho người mới</div>
+            <p>Trên nhánh <strong>cá nhân</strong> của mình (chưa ai pull): dùng <code>rebase</code> để lịch sử đẹp.<br>
+            Khi gộp về <code>main</code>: dùng <code>merge</code> (hoặc squash merge qua Pull Request).<br>
+            Không chắc? Cứ dùng <code>merge</code>. Luôn an toàn.</p>
+          </div>
+
+          <h2><span class="h2-num">5.5</span> So sánh nhanh</h2>
+          <div style="overflow-x: auto; margin: 14px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <th style="text-align: left; padding: 10px 12px; color: var(--text-tertiary); font-weight: 500; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;">Tình huống</th>
+                  <th style="text-align: left; padding: 10px 12px; color: var(--accent); font-weight: 500; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;">Dùng gì</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 10px 12px;">Gộp feature về main (nhánh chung)</td><td style="padding: 10px 12px; color: var(--green); font-family: var(--font-mono);">merge</td></tr>
+                <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 10px 12px;">Cập nhật main mới nhất vào nhánh cá nhân</td><td style="padding: 10px 12px; color: var(--green); font-family: var(--font-mono);">rebase</td></tr>
+                <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 10px 12px;">Nhánh đã <code>push</code> và có người khác dùng</td><td style="padding: 10px 12px; color: var(--green); font-family: var(--font-mono);">merge</td></tr>
+                <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 10px 12px;">Muốn lịch sử thẳng, sạch</td><td style="padding: 10px 12px; color: var(--green); font-family: var(--font-mono);">rebase</td></tr>
+                <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 10px 12px;">Sợ làm hỏng, không tự tin</td><td style="padding: 10px 12px; color: var(--green); font-family: var(--font-mono);">merge</td></tr>
+                <tr><td style="padding: 10px 12px;">Sửa lại nhiều commit nhỏ trên nhánh cá nhân</td><td style="padding: 10px 12px; color: var(--green); font-family: var(--font-mono);">rebase -i</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2><span class="h2-num">5.6</span> Khi gặp conflict — đừng panic</h2>
+          <p>Cả <code>merge</code> và <code>rebase</code> đều có thể bị <strong>conflict</strong> khi Git không tự gộp được (hai nhánh cùng sửa một dòng theo cách khác nhau). Lúc này Git <em>dừng lại</em> và chờ bạn xử lý. Có 3 lựa chọn:</p>
+
+          <div style="overflow-x: auto; margin: 14px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <th style="text-align: left; padding: 10px 12px; color: var(--text-tertiary); font-weight: 500; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;">Lệnh</th>
+                  <th style="text-align: left; padding: 10px 12px; color: var(--text-tertiary); font-weight: 500; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;">Khi nào dùng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 12px; color: var(--green); font-family: var(--font-mono);">--continue</td>
+                  <td style="padding: 10px 12px;">Đã sửa xong conflict, muốn tiếp tục merge/rebase</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 12px; color: var(--yellow); font-family: var(--font-mono);">--abort</td>
+                  <td style="padding: 10px 12px;">Hủy toàn bộ, quay về <strong>trạng thái trước</strong> khi bắt đầu — an toàn 100%</td>
+                </tr>
+                <tr>
+                  <td style="padding: 10px 12px; color: var(--purple); font-family: var(--font-mono);">--skip</td>
+                  <td style="padding: 10px 12px;">(chỉ với rebase) Bỏ qua commit hiện tại, tiếp tục với commit kế</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Cách Git đánh dấu conflict trong file</h3>
+          <p>Khi mở file bị conflict, bạn sẽ thấy các đoạn như sau:</p>
+          <div class="code-block">
+<button class="copy-btn">Sao chép</button><span class="cb-comment"># File login.js</span>
+function login(user) {
+<span class="cb-flag">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>
+  <span class="cb-comment">// phần code ở nhánh hiện tại</span>
+  return checkPassword(user.email, user.password);
+<span class="cb-flag">=======</span>
+  <span class="cb-comment">// phần code đến từ nhánh kia</span>
+  return verifyUser(user.email, user.pwd);
+<span class="cb-flag">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/auth</span>
+}</div>
+
+          <p>3 dấu hiệu cần nhớ:</p>
+          <ul>
+            <li><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> — bắt đầu phần code của nhánh bạn đang đứng</li>
+            <li><code>=======</code> — đường phân cách</li>
+            <li><code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; tên-nhánh</code> — kết thúc, kèm tên nhánh đang gộp vào</li>
+          </ul>
+          <p>Việc của bạn: <strong>xóa hết 3 dòng dấu hiệu này</strong>, chỉ giữ lại đoạn code đúng (có thể giữ một bên, hoặc kết hợp cả hai). Lưu file, rồi tiếp tục.</p>
+
+          <h3>Quy trình xử lý conflict — 4 bước</h3>
+          <div class="code-block">
+<button class="copy-btn">Sao chép</button><span class="cb-comment"># 1. Xem file nào đang conflict</span>
+<span class="cb-cmd">git</span> status
+
+<span class="cb-comment"># 2. Mở từng file, sửa thủ công, xóa dấu <<<< ==== >>>></span>
+<span class="cb-comment">#    (làm trong VS Code có nút "Accept Current/Incoming/Both" rất tiện)</span>
+
+<span class="cb-comment"># 3. Đánh dấu file đã sửa xong</span>
+<span class="cb-cmd">git</span> add &lt;file-đã-sửa&gt;
+
+<span class="cb-comment"># 4. Tiếp tục merge hoặc rebase</span>
+<span class="cb-cmd">git</span> merge <span class="cb-flag">--continue</span>     <span class="cb-comment"># nếu đang merge</span>
+<span class="cb-cmd">git</span> rebase <span class="cb-flag">--continue</span>    <span class="cb-comment"># nếu đang rebase</span></div>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">Mẹo phân biệt đang merge hay rebase</div>
+            <p>Chạy <code>git status</code> — Git sẽ ghi rõ "You are currently merging..." hoặc "You are currently rebasing...". Không bao giờ phải đoán.</p>
+          </div>
+
+          <h3>Sợ quá, muốn hủy?</h3>
+          <p><strong>Luôn có đường lui</strong>. Đây là điều quan trọng nhất cần nhớ:</p>
+          <div class="code-block">
+<button class="copy-btn">Sao chép</button><span class="cb-comment"># Đang merge mà rối quá → hủy, quay về như chưa làm gì</span>
+<span class="cb-cmd">git</span> merge <span class="cb-flag">--abort</span>
+
+<span class="cb-comment"># Đang rebase mà rối quá → hủy, quay về như chưa làm gì</span>
+<span class="cb-cmd">git</span> rebase <span class="cb-flag">--abort</span></div>
+
+          <div class="callout callout-info">
+            <div class="callout-title">Yên tâm</div>
+            <p>Hai lệnh <code>--abort</code> trên <strong>tuyệt đối an toàn</strong>. Chúng đưa repo về <em>chính xác</em> trạng thái trước khi bạn chạy <code>git merge</code> / <code>git rebase</code>. Không mất commit nào.</p>
+          </div>
+
+          <h3>Khác biệt giữa --continue của merge và rebase</h3>
+          <ul>
+            <li><strong>Merge --continue:</strong> Conflict chỉ xảy ra <em>một lần</em>. Sửa xong, continue là tạo commit MERGE rồi kết thúc.</li>
+            <li><strong>Rebase --continue:</strong> Conflict có thể xảy ra <em>nhiều lần</em> (mỗi commit replay là một cơ hội conflict). Sửa xong commit 1 → continue → có thể conflict tiếp ở commit 2 → sửa → continue → ... Cứ thế đến hết.</li>
+          </ul>
+          <p>Đây là lý do <strong>rebase mệt hơn merge</strong> khi conflict nhiều. Đổi lại lịch sử đẹp hơn.</p>
+
+          <h2><span class="h2-num">5.7</span> Quy trình thực tế — kịch bản đời thực</h2>
+          <p>Bây giờ ghép tất cả lại. Đây là tình huống cực kỳ phổ biến gặp hằng ngày trong dự án thực tế.</p>
+
+          <div class="callout callout-info">
+            <div class="callout-title">Kịch bản</div>
+            <p>Sáng thứ Hai, bạn nhận task "thêm chức năng đăng nhập". Tạo nhánh <code>feature/login</code> từ <code>main</code>, code 2 ngày, có 4 commit. Sáng thứ Tư, đồng nghiệp đã merge 3 task khác vào <code>main</code>. Bây giờ bạn cần đưa code mới của <code>main</code> vào nhánh của mình, trước khi tạo Pull Request.</p>
+          </div>
+
+          <h3>Cách A — Dùng MERGE (an toàn, đơn giản)</h3>
+          <div class="code-block">
+<button class="copy-btn">Sao chép</button><span class="cb-comment"># 1. Đang ở feature/login, lấy main mới nhất về local</span>
+<span class="cb-cmd">git</span> fetch origin
+
+<span class="cb-comment"># 2. Merge main vào feature/login</span>
+<span class="cb-cmd">git</span> merge origin/main
+
+<span class="cb-comment"># --- TÌNH HUỐNG 1: Không conflict ---</span>
+<span class="cb-comment"># Git tự động tạo commit MERGE. Xong.</span>
+
+<span class="cb-comment"># --- TÌNH HUỐNG 2: Có conflict ---</span>
+<span class="cb-comment"># Git báo: CONFLICT in src/auth.js</span>
+<span class="cb-comment"># Bước 2a: xem file conflict</span>
+<span class="cb-cmd">git</span> status
+
+<span class="cb-comment"># Bước 2b: mở src/auth.js, sửa các đoạn <<<< ==== >>>></span>
+<span class="cb-comment"># Bước 2c: đánh dấu đã xong</span>
+<span class="cb-cmd">git</span> add src/auth.js
+
+<span class="cb-comment"># Bước 2d: tiếp tục</span>
+<span class="cb-cmd">git</span> merge <span class="cb-flag">--continue</span>
+
+<span class="cb-comment"># --- Nếu rối, hủy bất cứ lúc nào ---</span>
+<span class="cb-cmd">git</span> merge <span class="cb-flag">--abort</span>
+
+<span class="cb-comment"># 3. Push lên</span>
+<span class="cb-cmd">git</span> push</div>
+
+          <p><strong>Kết quả lịch sử:</strong></p>
+          <svg class="branch-svg" viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg">
+            <line x1="60" y1="80" x2="700" y2="80" stroke="#444c56" stroke-width="2"/>
+            <text x="20" y="85" fill="#8b949e" font-family="JetBrains Mono" font-size="12">main</text>
+            <circle cx="100" cy="80" r="7" fill="#444c56"/>
+            <circle cx="220" cy="80" r="7" fill="#444c56"/>
+            <circle cx="350" cy="80" r="7" fill="#444c56"/>
+            <circle cx="450" cy="80" r="7" fill="#444c56"/>
+            <text x="100" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">A</text>
+            <text x="220" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">B</text>
+            <text x="350" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">M1</text>
+            <text x="450" y="60" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">M2</text>
+
+            <!-- feature with merge -->
+            <path d="M 220 80 Q 240 80 260 130 L 580 130 Q 620 130 640 80" fill="none" stroke="#f78166" stroke-width="2"/>
+            <text x="700" y="135" fill="#f78166" font-family="JetBrains Mono" font-size="12">feature/login</text>
+            <circle cx="310" cy="130" r="6" fill="#f78166"/>
+            <circle cx="400" cy="130" r="6" fill="#f78166"/>
+            <circle cx="490" cy="130" r="6" fill="#f78166"/>
+            <circle cx="580" cy="130" r="6" fill="#f78166"/>
+            <circle cx="640" cy="80" r="9" fill="#3fb950" stroke="#0d1117" stroke-width="2"/>
+            <text x="640" y="60" fill="#3fb950" font-family="JetBrains Mono" font-size="10" text-anchor="middle">MERGE</text>
+          </svg>
+
+          <h3>Cách B — Dùng REBASE (lịch sử sạch)</h3>
+          <div class="code-block">
+<button class="copy-btn">Sao chép</button><span class="cb-comment"># 1. Đang ở feature/login, lấy main mới nhất về local</span>
+<span class="cb-cmd">git</span> fetch origin
+
+<span class="cb-comment"># 2. Rebase feature/login lên đỉnh main mới</span>
+<span class="cb-cmd">git</span> rebase origin/main
+
+<span class="cb-comment"># --- TÌNH HUỐNG 1: Không conflict ---</span>
+<span class="cb-comment"># Git replay từng commit lên main mới. Xong.</span>
+
+<span class="cb-comment"># --- TÌNH HUỐNG 2: Conflict ở commit thứ 2 ---</span>
+<span class="cb-comment"># Git báo: CONFLICT in src/auth.js, rebase paused</span>
+<span class="cb-comment"># Bước 2a: sửa file</span>
+<span class="cb-cmd">git</span> status
+<span class="cb-comment"># mở src/auth.js, sửa <<<< ==== >>>></span>
+<span class="cb-cmd">git</span> add src/auth.js
+
+<span class="cb-comment"># Bước 2b: tiếp tục</span>
+<span class="cb-cmd">git</span> rebase <span class="cb-flag">--continue</span>
+
+<span class="cb-comment"># Có thể conflict tiếp ở commit 3 → lặp lại bước 2a, 2b</span>
+<span class="cb-comment"># Cứ thế đến khi Git báo "Successfully rebased"</span>
+
+<span class="cb-comment"># --- Nếu rối, hủy ---</span>
+<span class="cb-cmd">git</span> rebase <span class="cb-flag">--abort</span>
+
+<span class="cb-comment"># 3. Push — phải dùng force-with-lease vì đã viết lại lịch sử</span>
+<span class="cb-cmd">git</span> push <span class="cb-flag">--force-with-lease</span></div>
+
+          <p><strong>Kết quả lịch sử:</strong></p>
+          <svg class="branch-svg" viewBox="0 0 760 140" xmlns="http://www.w3.org/2000/svg">
+            <line x1="60" y1="70" x2="720" y2="70" stroke="#444c56" stroke-width="2"/>
+            <text x="20" y="75" fill="#8b949e" font-family="JetBrains Mono" font-size="12">main</text>
+            <circle cx="100" cy="70" r="7" fill="#444c56"/>
+            <circle cx="180" cy="70" r="7" fill="#444c56"/>
+            <circle cx="260" cy="70" r="7" fill="#444c56"/>
+            <circle cx="340" cy="70" r="7" fill="#444c56"/>
+            <circle cx="420" cy="70" r="7" fill="#f78166"/>
+            <circle cx="500" cy="70" r="7" fill="#f78166"/>
+            <circle cx="580" cy="70" r="7" fill="#f78166"/>
+            <circle cx="660" cy="70" r="7" fill="#f78166"/>
+            <text x="100" y="50" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">A</text>
+            <text x="180" y="50" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">B</text>
+            <text x="260" y="50" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">M1</text>
+            <text x="340" y="50" fill="#6e7681" font-family="JetBrains Mono" font-size="10" text-anchor="middle">M2</text>
+            <text x="420" y="50" fill="#f78166" font-family="JetBrains Mono" font-size="10" text-anchor="middle">F1'</text>
+            <text x="500" y="50" fill="#f78166" font-family="JetBrains Mono" font-size="10" text-anchor="middle">F2'</text>
+            <text x="580" y="50" fill="#f78166" font-family="JetBrains Mono" font-size="10" text-anchor="middle">F3'</text>
+            <text x="660" y="50" fill="#f78166" font-family="JetBrains Mono" font-size="10" text-anchor="middle">F4'</text>
+            <text x="380" y="115" fill="#8b949e" font-family="Inter Tight" font-size="11" text-anchor="middle">Một đường thẳng, không có commit MERGE thừa</text>
+          </svg>
+
+          <h3>So sánh trực tiếp 2 cách trên cùng tình huống</h3>
+          <div style="overflow-x: auto; margin: 14px 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <th style="text-align: left; padding: 10px 12px; color: var(--text-tertiary); font-weight: 500; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;">Tiêu chí</th>
+                  <th style="text-align: left; padding: 10px 12px; color: var(--green); font-weight: 500; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;">Merge</th>
+                  <th style="text-align: left; padding: 10px 12px; color: var(--accent); font-weight: 500; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;">Rebase</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 12px; color: var(--text-secondary);">Số lần giải conflict</td>
+                  <td style="padding: 10px 12px;">Tối đa 1 lần</td>
+                  <td style="padding: 10px 12px;">Có thể nhiều lần (mỗi commit)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 12px; color: var(--text-secondary);">Tạo commit thừa</td>
+                  <td style="padding: 10px 12px;">Có (commit MERGE)</td>
+                  <td style="padding: 10px 12px;">Không</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 12px; color: var(--text-secondary);">Hash commit cũ</td>
+                  <td style="padding: 10px 12px;">Giữ nguyên</td>
+                  <td style="padding: 10px 12px;">Thay mới (F1 → F1')</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 12px; color: var(--text-secondary);">Push tiếp theo</td>
+                  <td style="padding: 10px 12px;"><code>git push</code></td>
+                  <td style="padding: 10px 12px;"><code>git push --force-with-lease</code></td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 12px; color: var(--text-secondary);">Lịch sử đẹp</td>
+                  <td style="padding: 10px 12px;">Cây phân nhánh</td>
+                  <td style="padding: 10px 12px;">Đường thẳng</td>
+                </tr>
+                <tr>
+                  <td style="padding: 10px 12px; color: var(--text-secondary);">An toàn cho người mới</td>
+                  <td style="padding: 10px 12px; color: var(--green);">★★★</td>
+                  <td style="padding: 10px 12px; color: var(--yellow);">★★</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-tip">
+            <div class="callout-title">Lời khuyên cuối</div>
+            <p>Trong 3 tháng đầu: <strong>luôn dùng cách A (merge)</strong>. Khi đã quen, gặp lúc team yêu cầu lịch sử sạch hơn → chuyển sang cách B. Quy tắc bất di bất dịch: <em>nhánh nào đã share, dùng merge; nhánh cá nhân mình, có thể rebase</em>.</p>
+          </div>
+
+          <h2><span class="h2-num">5.8</span> Squash merge — lựa chọn thứ 3</h2>
+          <p>Khi merge Pull Request trên GitHub/GitLab, có nút "Squash and merge". Đây là kết hợp: gộp <em>tất cả commit của feature thành 1 commit duy nhất</em>, rồi merge commit đó vào main.</p>
+          <div class="code-block">
+<button class="copy-btn">Sao chép</button><span class="cb-comment"># Trên dòng lệnh:</span>
+<span class="cb-cmd">git</span> checkout main
+<span class="cb-cmd">git</span> merge <span class="cb-flag">--squash</span> feature
+<span class="cb-cmd">git</span> commit <span class="cb-flag">-m</span> <span class="cb-str">"feature: thêm chức năng đăng nhập"</span></div>
+          <p>Phù hợp khi nhánh feature có nhiều commit lặt vặt ("fix typo", "fix bug 2", "fix again"...) — không cần lưu lại tất cả vào main. Nhiều team đặt squash merge làm <strong>mặc định</strong> cho Pull Request.</p>
+
+          <h2><span class="h2-num">5.9</span> Bonus — Interactive rebase</h2>
+          <p><code>git rebase -i</code> cho phép sửa lại lịch sử nhánh cá nhân: gộp commit, đổi message, xóa commit, đổi thứ tự. Rất mạnh, dùng để "dọn dẹp" commit trước khi tạo Pull Request.</p>
+          <div class="code-block">
+<button class="copy-btn">Sao chép</button><span class="cb-comment"># Sửa 3 commit gần nhất</span>
+<span class="cb-cmd">git</span> rebase <span class="cb-flag">-i</span> HEAD~3
+
+<span class="cb-comment"># Một editor mở ra với nội dung:</span>
+<span class="cb-comment"># pick a1b2c3d commit 1</span>
+<span class="cb-comment"># pick e4f5g6h commit 2</span>
+<span class="cb-comment"># pick i7j8k9l commit 3</span>
+<span class="cb-comment">#</span>
+<span class="cb-comment"># Đổi 'pick' thành:</span>
+<span class="cb-comment">#   reword  → đổi message</span>
+<span class="cb-comment">#   squash  → gộp vào commit trước</span>
+<span class="cb-comment">#   fixup   → gộp + bỏ message</span>
+<span class="cb-comment">#   drop    → xóa commit</span></div>
+
+          <div class="callout callout-warn">
+            <div class="callout-title">Cảnh báo cuối</div>
+            <p>Sau interactive rebase, các commit có hash mới. Nếu đã push trước đó, phải <code>git push --force-with-lease</code> (an toàn hơn <code>--force</code>). <strong>Vẫn áp dụng quy tắc</strong>: không làm điều này trên nhánh có người khác đang dùng.</p>
+          </div>
+        </section>
+
+        <!-- ========== PAGE: WORKFLOW ========== -->
+        <section class="page" id="page-workflow">
+          <div class="eyebrow">CHƯƠNG 06 · QUY TRÌNH</div>
+          <h1>Quy trình làm việc với team</h1>
+          <p class="lead">6 bước chuẩn lặp lại mỗi khi nhận một task mới. Nhớ thuộc như bảng cửu chương.</p>
+
+          <div id="workflow-steps"></div>
+
+          <div class="callout callout-danger">
+            <div class="callout-title">Không bao giờ</div>
+            <p><code>git push --force</code> trên nhánh chung (<code>main</code>, <code>develop</code>). Lệnh này có thể xóa sạch commit của đồng nghiệp. Chỉ force push trên nhánh cá nhân của mình, và chỉ khi thực sự cần.</p>
+          </div>
+        </section>
+
+        <!-- ========== PAGE: SANDBOX ========== -->
+        <section class="page" id="page-sandbox">
+          <div class="eyebrow">CHƯƠNG 07 · LUYỆN TẬP</div>
+          <h1>Sandbox — giả lập terminal</h1>
+          <p class="lead">Gõ lệnh Git ở đây để thử. Đây là môi trường giả lập, an toàn 100%, không ảnh hưởng máy thật.</p>
+
+          <div class="sandbox">
+            <div class="sandbox-header">
+              <div class="sandbox-dots">
+                <div class="sandbox-dot"></div>
+                <div class="sandbox-dot"></div>
+                <div class="sandbox-dot"></div>
+              </div>
+              <div class="sandbox-title">my-project — bash — 80×24</div>
+            </div>
+            <div class="sandbox-body" id="sandbox-body">
+<span class="sandbox-line-output">Chào mừng đến sandbox Git!</span>
+
+<span class="sandbox-line-output">Gõ <span style="color:#56d4dd">help</span> để xem danh sách lệnh hỗ trợ.</span>
+<span class="sandbox-line-output">Gõ <span style="color:#56d4dd">clear</span> để xóa màn hình.</span>
+<span class="sandbox-line-output">Gõ <span style="color:#56d4dd">reset</span> để bắt đầu lại từ đầu.</span>
+
+</div>
+            <div class="sandbox-input-row">
+              <span class="sandbox-prompt">$</span>
+              <input type="text" class="sandbox-input" id="sandbox-input" autocomplete="off" placeholder="gõ lệnh Git tại đây...">
+            </div>
+          </div>
+
+          <div class="sandbox-actions">
+            <button class="sandbox-btn" data-cmd="git init">git init</button>
+            <button class="sandbox-btn" data-cmd="git status">git status</button>
+            <button class="sandbox-btn" data-cmd="git add .">git add .</button>
+            <button class="sandbox-btn" data-cmd='git commit -m "khởi tạo"'>git commit</button>
+            <button class="sandbox-btn" data-cmd="git log">git log</button>
+            <button class="sandbox-btn" data-cmd="git branch feature">git branch</button>
+            <button class="sandbox-btn" data-cmd="git checkout feature">git checkout</button>
+            <button class="sandbox-btn" data-cmd="git merge feature">git merge</button>
+            <button class="sandbox-btn" data-cmd="git merge --continue">merge --continue</button>
+            <button class="sandbox-btn" data-cmd="git merge --abort">merge --abort</button>
+            <button class="sandbox-btn" data-cmd="git rebase main">git rebase</button>
+          </div>
+
+          <div class="callout callout-info" style="margin-top: 20px;">
+            <div class="callout-title">Mẹo</div>
+            <p>Sandbox này giả lập đầy đủ luồng <code>add → commit → push</code>. Thử gõ <code>git status</code> ở mỗi bước để xem trạng thái thay đổi như thế nào.</p>
+          </div>
+        </section>
+
+        <!-- ========== PAGE: EXERCISES ========== -->
+        <section class="page" id="page-exercises">
+          <div class="eyebrow">CHƯƠNG 08 · THỬ THÁCH</div>
+          <h1>Bài tập thực hành</h1>
+          <p class="lead">Làm theo thứ tự. Tích vào ô khi xong mỗi bước. Tiến độ được lưu lại trong app.</p>
+
+          <h2><span class="h2-num">8.1</span> Bài 1 · Repo đầu tiên</h2>
+          <p>Tạo một dự án mới và thực hiện commit đầu tiên.</p>
+          <div class="task-list" id="exercise-1"></div>
+
+          <h2><span class="h2-num">8.2</span> Bài 2 · Làm việc với nhánh</h2>
+          <p>Tạo nhánh feature, sửa file, merge về main.</p>
+          <div class="task-list" id="exercise-2"></div>
+
+          <h2><span class="h2-num">8.3</span> Bài 3 · Đẩy lên GitHub</h2>
+          <p>Tạo repo trên GitHub và đồng bộ với máy local.</p>
+          <div class="task-list" id="exercise-3"></div>
+
+          <h2><span class="h2-num">8.4</span> Bài 4 · Merge và Rebase</h2>
+          <p>Thực hành cả hai cách gộp nhánh để thấy khác biệt.</p>
+          <div class="task-list" id="exercise-4"></div>
+        </section>
+
+        <!-- ========== PAGE: FIX ========== -->
+        <section class="page" id="page-fix">
+          <div class="eyebrow">CHƯƠNG 09 · TRA CỨU</div>
+          <h1>Sửa lỗi thường gặp</h1>
+          <p class="lead">Những tình huống ai cũng gặp khi mới học Git. Bookmark trang này.</p>
+
+          <div id="fix-list"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
